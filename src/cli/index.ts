@@ -7,7 +7,7 @@ import { registerOpenAIProviders } from "@commonkads/provider-openai";
 import { Command, InvalidArgumentError } from "commander";
 
 import { runDomain } from "../domain-runner.js";
-import { DomainManifestError, type LogLevel } from "@commonkads/engine";
+import { KnowledgeModelError, type LogLevel } from "@commonkads/engine";
 
 registerAwsProviders();
 registerAnthropicProviders();
@@ -96,7 +96,7 @@ program
     try {
       await runDomain({ ...options, knowledgeRoot: options.knowledgeRoot });
     } catch (err) {
-      if (err instanceof DomainManifestError) {
+      if (err instanceof KnowledgeModelError) {
         program.error(err.message);
       }
       throw err;

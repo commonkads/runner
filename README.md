@@ -12,7 +12,7 @@ runner --knowledge-root <path> --payload <jsonOrPath> [options]
 
 | Flag | Description | Default |
 |------|-------------|---------|
-| `--knowledge-root <path>` | Path to a directory containing `domain.yml` | *(required)* |
+| `--knowledge-root <path>` | Path to a directory containing `knowledge-model.yml` | *(required)* |
 | `--payload <jsonOrPath>` | JSON string or path to a JSON file with the case data | *(required)* |
 | `--provider <name>` | `bedrock` \| `claude` \| `gemini` \| `ollama` \| `openai` \| `groq` | `gemini` |
 | `--model <modelId>` | Model ID for the selected provider | `gemini-2.0-flash-lite` |
