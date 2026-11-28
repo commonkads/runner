@@ -10,8 +10,10 @@ import {
   LevelFilterLogger,
   StreamLogger,
   buildInference,
-  loadDomainManifest,
-  loadTaskFromManifest,
+  loadKnowledgeModel,
+  discoverTaskPaths,
+  loadTaskDefinition,
+  loadTaskFromTaskDefinition,
   type ICatalog,
   type LogLevel,
 } from "@commonkads/engine";
@@ -107,14 +109,20 @@ function loadPayload(payloadOption: string): unknown {
 }
 
 export async function runDomain(options: DomainRunnerOptions): Promise<void> {
-  const manifest = loadDomainManifest(options.knowledgeRoot);
+  const manifest = loadKnowledgeModel(options.knowledgeRoot);
 
   if (manifest.name) {
     consoleWriter.log(`## ${manifest.name}\n`);
   }
 
   const payload = loadPayload(options.payload);
-  const task = loadTaskFromManifest(manifest);
+
+  const taskPaths = discoverTaskPaths(manifest, options.knowledgeRoot);
+  if (taskPaths.length === 0) {
+    throw new Error(`No task definitions found in ${options.knowledgeRoot}`);
+  }
+  const taskDef = loadTaskDefinition(taskPaths[0]);
+  const task = loadTaskFromTaskDefinition(taskDef, undefined, manifest.imports);
   const fileStore = new LocalFileStore(options.knowledgeRoot);
   const inference = buildInference(toProviderOptions(options));
 
