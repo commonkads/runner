@@ -2,9 +2,18 @@
 
 ## Table of Contents
 
+- [0.5.0 — 2026-12-29](#050--2026-12-29)
 - [0.4.0 — 2026-11-28](#040--2026-11-28)
 - [0.3.0 — 2026-11-27](#030--2026-11-27)
 - [0.2.0 — 2026-11-26](#020--2026-11-26)
+
+---
+
+## [0.5.0] — 2026-12-29
+
+- Updated `@commonkads/engine` to `^0.7.0` — engine now enforces declared `outputRoles` and routes `dynamicInputRoles` into prompts
+- Updated all provider packages to `^0.6.0` (built on engine `^0.7.0`)
+- Includes the earlier engine `^0.6.0` and provider `^0.5.0` dependency updates, which were not released separately
 
 ---
 
