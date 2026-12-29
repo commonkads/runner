@@ -1,6 +1,6 @@
 {
   "name": "@commonkads/runner",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "CLI runner for the CommonKADS engine",
   "type": "module",
   "author": "Rob Proper",
