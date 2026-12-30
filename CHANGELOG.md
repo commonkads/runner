@@ -2,10 +2,20 @@
 
 ## Table of Contents
 
+- [0.6.0 — 2026-12-30](#060--2026-12-30)
 - [0.5.0 — 2026-12-29](#050--2026-12-29)
 - [0.4.0 — 2026-11-28](#040--2026-11-28)
 - [0.3.0 — 2026-11-27](#030--2026-11-27)
 - [0.2.0 — 2026-11-26](#020--2026-11-26)
+
+---
+
+## [0.6.0] — 2026-12-30
+
+- Updated `@commonkads/engine` to `^0.8.0` — adds the built-in `classification` PSM template (a verdict for every candidate category)
+- Updated all provider packages to `^0.7.0` (built on engine `^0.8.0`)
+- Updated `@commonkads/knowledge-examples` to `3.1.1` — adds the `apple-classification` example domain
+- Added Gemini integration tests for the apple classification domain, including input-schema rejection
 
 ---
 

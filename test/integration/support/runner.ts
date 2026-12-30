@@ -18,6 +18,10 @@ export const SERVER_MONITORING_ROOT = join(
   KNOWLEDGE_EXAMPLES,
   "server-monitoring",
 );
+export const APPLE_CLASSIFICATION_ROOT = join(
+  KNOWLEDGE_EXAMPLES,
+  "apple-classification",
+);
 
 export const HEALTHY_ADULT_PAYLOAD = JSON.stringify({
   PatientType: "Adult",
@@ -90,4 +94,34 @@ export function assertVerdictPass(
   code: number,
 ): void {
   assertVerdict(stdout, stderr, code, "Pass");
+}
+
+export type CategoryResult = "match" | "no-match" | "unknown";
+
+/**
+ * Parses a classification run's stdout and returns each category's result,
+ * keyed by category name. Fails if the CLI did not exit cleanly, the output
+ * has no JSON, or any category appears more than once.
+ */
+export function classificationResults(
+  stdout: string,
+  stderr: string,
+  code: number,
+): Record<string, CategoryResult> {
+  assert.strictEqual(
+    code,
+    0,
+    `CLI exited with code ${code}\nstderr: ${stderr}`,
+  );
+  const jsonMatch = stdout.match(/\{[\s\S]*\}/);
+  assert.ok(jsonMatch, `Expected JSON in output:\n${stdout}`);
+  const parsed = JSON.parse(jsonMatch[0]) as {
+    matches: { category: string; result: CategoryResult }[];
+  };
+  const results: Record<string, CategoryResult> = {};
+  for (const { category, result } of parsed.matches) {
+    assert.ok(!(category in results), `Duplicate category "${category}"`);
+    results[category] = result;
+  }
+  return results;
 }
