@@ -2,11 +2,20 @@
 
 ## Table of Contents
 
+- [0.7.0 — 2026-12-30](#070--2026-12-30)
 - [0.6.0 — 2026-12-30](#060--2026-12-30)
 - [0.5.0 — 2026-12-29](#050--2026-12-29)
 - [0.4.0 — 2026-11-28](#040--2026-11-28)
 - [0.3.0 — 2026-11-27](#030--2026-11-27)
 - [0.2.0 — 2026-11-26](#020--2026-11-26)
+
+---
+
+## [0.7.0] — 2026-12-30
+
+- Updated `@commonkads/engine` to `^0.11.0` — stricter validation: Assessment and Diagnosis reject malformed LLM verdicts (an empty array or a mis-cased status such as `"FAIL"`) instead of treating them as a pass, task `output:` schemas are enforced, a task's `role-mappings` must cover every role its template uses, and `catalog.yml`/`knowledge-model.yml` are validated. A failed step now also appears in `--audit` and `--timings` output with an `error` field. See the engine changelog for the full list
+- Updated all provider packages to `^0.8.0` (built on engine `^0.11.0`)
+- No runner code changes. Checked by running the four example domains (vital-signs, car-diagnosis, server-monitoring, apple-classification) through `runDomain` with a stub provider, and by confirming that a loose verdict status is rejected at `evaluate`
 
 ---
 
